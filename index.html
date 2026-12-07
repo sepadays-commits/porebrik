@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Вятский поребрик — бордюрный камень для дорожек, дворов и проездов.">
+  <title>Вятский поребрик</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f2ea;
+      --ink: #232720;
+      --green: #2e4639;
+      --line: #d7d4ca;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #8e5126; outline-offset: 5px; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 22px; border-bottom: 1px solid var(--line); }
+    .brand { font-weight: 750; text-decoration: none; }
+    nav a { text-underline-offset: .25em; }
+    .hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: stretch; gap: clamp(24px, 5vw, 72px); padding-block: clamp(40px, 8vw, 100px); }
+    .intro { align-self: center; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(2.7rem, 7vw, 6.1rem); line-height: .96; letter-spacing: -.065em; }
+    h1 span { display: block; color: var(--green); }
+    .intro p { max-width: 32ch; margin-top: 24px; font-size: clamp(1.05rem, 2vw, 1.3rem); }
+    .button { display: inline-block; margin-top: 24px; padding: 11px 20px; border-radius: 6px; background: var(--green); color: white; text-decoration: none; font-weight: 650; }
+    .button:hover { background: #23392d; }
+    .pattern {
+      min-height: 320px;
+      border-radius: 8px;
+      background:
+        repeating-linear-gradient(135deg, transparent 0 34px, #dce5d427 35px 36px),
+        linear-gradient(150deg, #577164, #283c32 75%);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .stone {
+      width: 65%;
+      height: 74px;
+      transform: rotate(-24deg) skewX(18deg);
+      border-radius: 6px;
+      background: linear-gradient(175deg, #e0d9c9, #b9b1a1);
+      box-shadow: 0 20px 0 #8e887b, 0 42px 38px #19281f99;
+    }
+    .uses { border-top: 1px solid var(--line); padding-block: 34px 52px; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.12; letter-spacing: -.035em; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px; }
+    article { border: 1px solid var(--line); border-radius: 8px; padding: 20px; }
+    article p { margin-top: 6px; color: #484b43; }
+    footer { border-top: 1px solid var(--line); padding-block: 20px; color: #484b43; }
+    @media (max-width: 700px) {
+      .hero, .grid { grid-template-columns: 1fr; }
+      .pattern { min-height: 200px; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#top">Вятский поребрик</a>
+      <nav aria-label="Навигация"><a href="#uses">Применение</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="intro">
+        <h1 id="title">Вятский <span>поребрик</span></h1>
+        <p>Бордюрный камень для дорожек, дворов и проездов.</p>
+        <a class="button" href="#uses">Где применяется</a>
+      </div>
+      <div class="pattern" aria-hidden="true"><div class="stone"></div></div>
+    </section>
+    <section class="uses" id="uses" aria-labelledby="uses-title">
+      <h2 id="uses-title">Где используют поребрик</h2>
+      <div class="grid">
+        <article><h3>Дорожки</h3><p>Оформление края плитки или другого покрытия.</p></article>
+        <article><h3>Газоны и клумбы</h3><p>Разделение зелёной зоны и мощения.</p></article>
+        <article><h3>Дворы и проезды</h3><p>Обозначение границ площадок и проездов.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">Вятский поребрик</div></footer>
+</body>
+</html>
