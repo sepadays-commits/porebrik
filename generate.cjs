@@ -116,3 +116,6 @@ function redirect(file,path,anchor=''){
  fs.writeFileSync(file,`<!doctype html><html lang="ru"><meta charset="utf-8"><title>Вятский поребрик</title><script>location.replace('${path}'+location.search+(location.hash||'${anchor}'))</script><meta http-equiv="refresh" content="0;url=${path}${anchor}"><a href="${path}${anchor}">Перейти на страницу</a></html>`)
 }
 redirect('install.html','/faq/','#install')
+const base='https://xn--90abjlcdff6ajmcen8q.xn--p1ai/'
+fs.writeFileSync('robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'sitemap.xml\n')
+fs.writeFileSync('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...Object.keys(menu),'measure','curves','height'].map(id=>'<url><loc>'+base+route(id).slice(1)+'</loc></url>').join('\n')+'\n</urlset>')
