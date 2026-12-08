@@ -1,4 +1,4 @@
-const fs=require('fs'),old=fs.readFileSync(fs.existsSync('catalog.html')?'catalog.html':'index.html','utf8')
+const fs=require('fs'),old=fs.readFileSync(fs.existsSync('catalog/index.html')?'catalog/index.html':'catalog.html','utf8')
 const shop='https://www.ozon.ru/seller/magazin-5014958-5014958/',reviews=old.match(/https:\/\/www.ozon.ru\/product\/[^"]+/)[0]+'reviews/'
 const menu={index:'Главная',about:'О компании',catalog:'Каталог',uses:'Применение',photos:'Фото',faq:'Вопросы',articles:'Статьи',contacts:'Контакты'}
 const logo='<a class="brand" href="index.html">Вятский<br>поребрик</a>',cta='<a class="btn" href="catalog.html">Подобрать ленту　↗</a>'
@@ -99,3 +99,20 @@ delete menu[id]
 
 
 page('contacts','Контакты',`<div class="contact"><section><small>01　/　Подбор ленты</small><h2>Напишите нам</h2><p>На странице магазина «Вятский поребрик» нажмите «Написать». Укажите длину участка и желаемую высоту бордюра. Если участок с изгибами, приложите схему с размерами.</p><a class="btn" href="${shop}">Наш магазин на Ozon ↗</a></section><section><small>02　/　После покупки</small><h2>Вопрос по заказу</h2><p>В личном кабинете Ozon откройте «Заказы» и выберите покупку. В карточке заказа можно проверить срок доставки или оформить возврат.</p><a class="btn" href="https://www.ozon.ru/my/orderlist">Мои заказы ↗</a></section></div>`)
+
+// Publish directory indexes and keep bookmarks from the original site working.
+const route=id=>id==='index'?'/':'/'+id+'/'
+for(const id of [...Object.keys(menu),'measure','curves','height']){
+ const file=id+'.html',path=route(id)
+ let html=fs.readFileSync(file,'utf8')
+  .replace(/href="([a-z]+)\.html/g,(_,key)=>'href="'+route(key))
+  .replace(/(src|href)="\/?([\w.-]+\.(?:webp|css|js))"/g,'$1="/$2"')
+  .replace('</head>',`<link rel="canonical" href="https://xn--90abjlcdff6ajmcen8q.xn--p1ai${path}"><script>if(location.pathname.endsWith('/index.html'))history.replaceState(null,'','${path}'+location.search+location.hash)</script></head>`)
+ if(id!=='index')fs.mkdirSync(id,{recursive:true})
+ fs.writeFileSync('.'+path+'index.html',html)
+ if(id!=='index')redirect(file,path)
+}
+function redirect(file,path,anchor=''){
+ fs.writeFileSync(file,`<!doctype html><html lang="ru"><meta charset="utf-8"><title>Вятский поребрик</title><script>location.replace('${path}'+location.search+(location.hash||'${anchor}'))</script><meta http-equiv="refresh" content="0;url=${path}${anchor}"><a href="${path}${anchor}">Перейти на страницу</a></html>`)
+}
+redirect('install.html','/faq/','#install')

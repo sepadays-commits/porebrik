@@ -1,0 +1,33 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Применение — Вятский поребрик</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/design.css"><script defer src="/motion.js"></script><link rel="canonical" href="https://xn--90abjlcdff6ajmcen8q.xn--p1ai/uses/"><script>if(location.pathname.endsWith('/index.html'))history.replaceState(null,'','/uses/'+location.search+location.hash)</script></head>
+<body><header><a class="brand" href="/">Вятский<br>поребрик</a><nav id="nav"><a href="/about/" >О компании</a>
+<a href="/catalog/" >Каталог</a>
+<a href="/uses/" aria-current="page">Применение</a>
+<a href="/photos/" >Фото</a>
+<a href="/faq/" >Вопросы</a>
+<a href="/articles/" >Статьи</a>
+<a href="/contacts/" >Контакты</a></nav><a class="btn" href="https://www.ozon.ru/seller/magazin-5014958-5014958/">Ozon ↗</a><button id="menu" aria-controls="nav" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.querySelector('nav').classList.toggle('open'))">Меню ☰</button></header>
+<main class="page"><small><a href="/">Главная</a>　/　Применение</small><h1>Применение</h1><div class="pair"><div><article><h3>Садовые дорожки</h3><p>Положите ленту по краю гравийной дорожки, чтобы камни меньше попадали на газон. Для прямого участка натяните шнур.</p></article><article><h3>Цветники</h3><p>Наметьте изгиб шлангом и оцените форму из окна или с террасы. Верх ленты оставьте чуть выше слоя мульчи.</p></article><article><h3>Грядки</h3><p>Отделите посадки от прохода. При выборе высоты учтите и видимый край, и часть ленты, которая уйдёт в землю.</p></article><a class="btn" href="/faq/#install">Как установить →</a></div><img src="/review12.webp" alt="Бордюрная лента на снимке покупателя"></div><h2 class="examples">Ниже вы можете увидеть, как это выглядит в реальной жизни — это на самом деле впечатляет!</h2><div class="album"><a id="p37" href="/yard37.webp"><img loading="lazy" src="/yard37.webp" alt="Плавная граница цветника"><span>01　Плавная граница цветника</span></a><a id="p27" href="/yard27.webp"><img loading="lazy" src="/yard27.webp" alt="Грядка с мульчей"><span>02　Грядка с мульчей</span></a><a id="p26" href="/yard26.webp"><img loading="lazy" src="/yard26.webp" alt="Кольцо вокруг растения"><span>03　Кольцо вокруг растения</span></a><a id="p15" href="/yard15.webp"><img loading="lazy" src="/yard15.webp" alt="Волнистый край газона"><span>04　Волнистый край газона</span></a><a id="p34" href="/yard34.webp"><img loading="lazy" src="/yard34.webp" alt="Поворот вдоль брусчатки"><span>05　Поворот вдоль брусчатки</span></a><a id="p39" href="/yard39.webp"><img loading="lazy" src="/yard39.webp" alt="Прямая линия вдоль грядки"><span>06　Прямая линия вдоль грядки</span></a><a id="p19" href="/yard19.webp"><img loading="lazy" src="/yard19.webp" alt="Посадки у забора"><span>07　Посадки у забора</span></a><a id="p23" href="/yard23.webp"><img loading="lazy" src="/yard23.webp" alt="Основание круглой клумбы"><span>08　Основание круглой клумбы</span></a><a id="p13" href="/yard13.webp"><img loading="lazy" src="/yard13.webp" alt="Полоса газона у дома"><span>09　Полоса газона у дома</span></a><a id="p47" href="/yard47.webp"><img loading="lazy" src="/yard47.webp" alt="Дорожка между грядками"><span>10　Дорожка между грядками</span></a><a id="p48" href="/yard48.webp"><img loading="lazy" src="/yard48.webp" alt="Закругление у плитки"><span>11　Закругление у плитки</span></a><a id="p49" href="/yard49.webp"><img loading="lazy" src="/yard49.webp" alt="Изгиб вдоль посадок"><span>12　Изгиб вдоль посадок</span></a><a id="p16" href="/yard16.webp"><img loading="lazy" src="/yard16.webp" alt="Стыковка дуг под деревьями"><span>13　Стыковка дуг под деревьями</span></a><a id="p28" href="/yard28.webp"><img loading="lazy" src="/yard28.webp" alt="Оформление грядки на укрывном материале"><span>14　Оформление грядки на укрывном материале</span></a><a id="p20" href="/yard20.webp"><img loading="lazy" src="/yard20.webp" alt="Узкий цветник у ограды"><span>15　Узкий цветник у ограды</span></a><a id="p12" href="/yard12.webp"><img loading="lazy" src="/yard12.webp" alt="Ряд полукругов вдоль газона"><span>16　Ряд полукругов вдоль газона</span></a></div>
+<dialog aria-label="Просмотр фотографий"><img alt=""><div><button aria-label="Назад">←</button><span></span><button aria-label="Вперёд">→</button><button aria-label="Закрыть">×</button></div></dialog>
+<script>
+const d=document.querySelector('dialog'),links=[...document.querySelectorAll('.album a')],pic=d.querySelector('img'),keys=d.querySelectorAll('button')
+let pos=0
+function show(i){
+ pos=(i+links.length)%links.length
+ pic.src=links[pos].href
+ pic.alt=links[pos].querySelector('img').alt
+ d.querySelector('span').textContent=(pos+1)+' / '+links.length+' · '+pic.alt
+ if(!d.open)d.showModal()
+}
+links.forEach((a,i)=>a.onclick=e=>{e.preventDefault();show(i)})
+keys[0].onclick=()=>show(pos-1)
+keys[1].onclick=()=>show(pos+1)
+keys[2].onclick=()=>d.close()
+d.onkeydown=e=>{if(e.key==='ArrowRight')show(pos+1);if(e.key==='ArrowLeft')show(pos-1)}
+d.onclick=e=>{if(e.target===d)d.close()}
+let start
+pic.ontouchstart=e=>start=e.touches[0].clientX
+pic.ontouchend=e=>{let dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>50)show(pos-Math.sign(dx))}
+const active=links.findIndex(a=>'#'+a.id===location.hash)
+if(active>=0)show(active)
+</script></main>
+<footer><a class="brand" href="/">Вятский<br>поребрик</a><a href="/catalog/">Каталог</a><a href="/contacts/">Контакты</a><a href="https://www.ozon.ru/seller/magazin-5014958-5014958/">Магазин на Ozon ↗</a><a href="#">Наверх ↑</a></footer></body></html>
