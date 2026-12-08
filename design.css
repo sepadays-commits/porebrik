@@ -1,0 +1,58 @@
+:root{--ink:#132f25;--lime:#d9f797;--paper:#f8f8f2}
+body{background:var(--paper);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif}
+header,main,footer{width:min(93%,1500px)}
+header{padding:24px 0}
+.brand{font-family:Arial,sans-serif;letter-spacing:-1.1px}
+nav a{font-weight:500;position:relative}
+nav a:hover,nav [aria-current]{text-decoration:none}
+nav a:after{content:"";position:absolute;bottom:-6px;left:0;height:2px;width:100%;background:#608036;transform:scaleX(0);transition:transform .25s;transform-origin:left}
+nav [aria-current]:after,nav a:hover:after{transform:scaleX(1)}
+.btn,button,.card span{transition:background .25s,transform .25s,color .25s}
+.btn:hover,button:hover{transform:translateY(-2px)}
+.cover{position:relative;isolation:isolate;overflow:hidden;border-radius:32px;background:#1f382c;color:white;display:flex;align-items:center;min-height:clamp(530px,47vw,745px);padding:5.5%}
+.landscape,.landscape img,.cover:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.landscape{z-index:-2;transform:perspective(1200px) scale(1.055) rotateX(var(--x,0deg)) rotateY(var(--y,0deg));transition:transform .65s ease-out}
+.landscape img{opacity:0;transform:scale(1.06);transition:opacity .7s,transform 1.4s}
+.landscape:not(.ready) img:first-child,.landscape img.current{opacity:1;transform:scale(1)}
+.cover:after{content:"";z-index:-1;background:linear-gradient(90deg,rgba(6,25,16,.91),rgba(8,24,17,.62) 40%,transparent 87%),linear-gradient(0deg,#081a1066,transparent 55%)}
+.copy small{display:flex;align-items:center;gap:12px;color:var(--lime)}
+.copy small:before{content:"";width:36px;height:2px;background:currentColor}
+.copy h1{font:500 clamp(62px,6.9vw,114px)/.98 Arial;letter-spacing:-.068em;margin:28px 0}
+.copy em{font-family:Georgia,serif;font-weight:400;color:var(--lime)}
+.copy p{font-size:clamp(18px,1.5vw,24px);line-height:1.45}
+.copy .btn{background:var(--lime);color:var(--ink);padding:18px 28px;font-size:17px}
+.copy .btn:hover{background:#ebffc2}
+.slides{display:flex;align-items:center;gap:9px;position:absolute;right:4%;bottom:7%}
+.slides span{font:14px monospace;margin-right:10px;text-shadow:0 1px 5px #000}
+.slides button{border:1px solid #ffffff88;background:#10241966;backdrop-filter:blur(10px);width:48px;height:48px;padding:0;font:24px Arial}
+.slides button:hover{background:white;color:var(--ink)}
+.line{margin:64px 0 28px}.line h2{margin:0}.line a,.reading>a:first-child{border-bottom:1px solid;padding-bottom:3px}
+.markets{margin-top:76px}.page h1{margin:32px 0 48px;line-height:1.06}.page>small{color:#506847}
+.page>small a:hover{text-decoration:underline}
+.card,.journal a,.photos a,.album a,.contact section,.markets>div>a{transition:transform .4s ease,box-shadow .4s;transform:perspective(1000px) rotateX(var(--x,0deg)) rotateY(var(--y,0deg)) translateZ(var(--z,0px))}
+.card{box-shadow:0 3px 20px #132f2508;border:1px solid #132f2512}
+.card h3,.journal h3,article h3{font-weight:600;letter-spacing:-.04em}
+form select{border:1px solid #dfe5da}
+.photos a,.album a{font-weight:500}
+.photos img,.journal img,.album img{transition:filter .35s}
+.answers details[open] summary{font-weight:600}
+.reading p,.answers p,article p{color:#354d42}
+footer{padding:44px 0}
+footer a:hover:not(.brand){text-decoration:underline}
+@media(hover:hover){.card:hover{box-shadow:0 16px 38px #12301f16}.card:hover span{background:var(--lime);color:var(--ink)}}
+@media(max-width:760px){
+header{padding:17px 0}.cover{min-height:560px;border-radius:23px;padding:36px 6% 96px;align-items:flex-end}
+.cover:after{background:linear-gradient(0deg,#051c13ed 2%,#071c12b8 53%,#051d1114 100%)}
+.copy h1{font-size:clamp(38px,10.7vw,72px);margin:22px 0}.copy em{display:block}.copy p{font-size:16px;margin-bottom:22px}.copy .btn{padding:15px 20px;font-size:15px}
+.slides{bottom:22px;right:6%}.slides button{width:42px;height:42px}
+.line,.markets{margin-top:44px}.page h1{margin:22px 0 32px}.photos a{margin-bottom:10px}.brand{font-size:18px}footer{padding:26px 0}
+}
+@media(prefers-reduced-motion:no-preference){
+@keyframes rise{from{opacity:0;transform:perspective(950px) translateY(20px) rotateX(-5deg)}to{opacity:1;transform:none}}
+.copy,.page>h1,.answers details[open] p,.answers details[open] ol{animation:rise .65s ease-out}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+html{overflow-x:clip}
+.journal a,.photos a,.album a{min-width:0;overflow-wrap:anywhere}
+.album a{display:inline-block;width:100%;vertical-align:top}
+@media(max-width:850px){.journal{grid-template-columns:minmax(0,1fr)}}

@@ -3,7 +3,7 @@ const shop='https://www.ozon.ru/seller/magazin-5014958-5014958/',reviews=old.mat
 const menu={index:'Главная',about:'О компании',catalog:'Каталог',uses:'Применение',photos:'Фото',faq:'Вопросы',articles:'Статьи',contacts:'Контакты'}
 const logo='<a class="brand" href="index.html">Вятский<br>поребрик</a>',cta='<a class="btn" href="catalog.html">Подобрать ленту　↗</a>'
 function page(key,title,body){
-fs.writeFileSync(key+'.html',`<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title||'Садовая бордюрная лента'} — Вятский поребрик</title><link rel="stylesheet" href="style.css"></head>
+fs.writeFileSync(key+'.html',`<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title||'Садовая бордюрная лента'} — Вятский поребрик</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="design.css"><script defer src="motion.js"></script></head>
 <body><header>${logo}<nav id="nav">${Object.entries(menu).slice(1,8).map(([id,name])=>`<a href="${id}.html" ${(id===key||id==='articles'&&menu[key]==='Статьи')?'aria-current="page"':''}>${name}</a>`).join('\n')}</nav><a class="btn" href="${shop}">Ozon ↗</a><button id="menu" aria-controls="nav" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.querySelector('nav').classList.toggle('open'))">Меню ☰</button></header>
 <main class="${title?'page':''}">${title?`<small><a href="index.html">Главная</a>　/　${menu[key]}</small><h1>${title}</h1>`:''}${body}</main>
 <footer>${logo}<a href="catalog.html">Каталог</a><a href="contacts.html">Контакты</a><a href="${shop}">Магазин на Ozon ↗</a><a href="#">Наверх ↑</a></footer></body></html>`)
@@ -35,23 +35,15 @@ const active=links.findIndex(a=>'#'+a.id===location.hash)
 if(active>=0)show(active)
 </script>`
 
-const model=`<div class="model"><svg viewBox="0 0 680 510" role="img" aria-label="Объёмная иллюстрация рулона ленты"><defs>
-<linearGradient id="wall"><stop stop-color="#161c1a"/><stop offset=".23" stop-color="#545b58"/><stop offset=".55" stop-color="#222826"/><stop offset=".87" stop-color="#101413"/><stop offset="1" stop-color="#444b47"/></linearGradient>
-<linearGradient id="tail"><stop stop-color="#161b18"/><stop offset=".45" stop-color="#555b58"/><stop offset=".77" stop-color="#202623"/><stop offset="1" stop-color="#393e3d"/></linearGradient>
-<radialGradient id="shadow"><stop stop-color="#293b13" stop-opacity=".65"/><stop offset="1" stop-color="#293b13" stop-opacity="0"/></radialGradient></defs>
-<ellipse cx="360" cy="370" rx="320" ry="125" fill="url(#shadow)"/>
-<g id="roll" transform="rotate(-9 330 240)"><path fill="url(#wall)" d="M75 166v154a228 101 0 0 0 456 0V166Z"/>
-<ellipse cx="303" cy="166" rx="228" ry="101" fill="#303634"/>
-${Array.from({length:34},(_,i)=>`<ellipse cx="303" cy="166" rx="${227-i*5.25}" ry="${(227-i*5.25)*.443}" stroke="#858a85" stroke-width="1.25" fill="none"/>`).join('')}
-<ellipse cx="303" cy="166" rx="50" ry="22" fill="#121614"/>
-<path fill="url(#tail)" d="M303 267C455 267 498 155 637 230V384C498 309 455 421 303 421Z"/><path d="M303 267C455 267 498 155 637 230" stroke="#afb4ad" stroke-width="3" fill="none"/></g></svg>
-<button aria-pressed="true">● Тёмная</button> <button aria-pressed="false">○ Серая</button></div>
-<script>document.querySelectorAll('.model button').forEach((b,i,list)=>b.onclick=()=>{list.forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('roll').style.filter=i?'contrast(.62) brightness(1.65)':'none'})</script>`
-page('index','',`<section class="hero"><div><small>●　Вятский поребрик</small><h1>Садовая<br>бордюрная<br>лента</h1><p>Для плавных линий цветника, ровных дорожек и аккуратных грядок. Высота от 10 до 50 см.</p>${cta}</div>${model}</section>
+page('index','',`<section class="cover" aria-label="Бордюры в садах покупателей">
+<div class="landscape"><img fetchpriority="high" src="yard16.webp" alt="Волнистый бордюр на границе газона и сада"><img loading="lazy" src="yard37.webp" alt="Цветник с плавным изгибом"><img loading="lazy" src="yard13.webp" alt="Газон вдоль дорожки"></div>
+<div class="copy"><small>Вятский поребрик</small><h1>Садовая<br>бордюрная <em>лента</em></h1><p>Для дорожек, грядок и цветников.<br>Два цвета, высота от 10 до 50 см.</p>${cta}</div>
+<div class="slides"><span aria-live="polite">01　/　03</span><button aria-label="Предыдущее фото">←</button><button aria-label="Следующее фото">→</button></div></section>
+<div class="line"><h2>В садах покупателей</h2><a href="photos.html">Все фотографии　↗</a></div>${photos}
 <section class="markets"><h2>Наша продукция</h2><p>Выбирайте бордюрную ленту в нашем магазине на Ozon</p>
 <div><a href="${shop}"><b>OZON</b><strong>Ozon</strong><span>В магазин ↗</span></a>
 <div><b>WB</b><strong>Wildberries</strong><span>Скоро</span></div>
-<div><b>М</b><strong>Яндекс Маркет</strong><span>Скоро</span></div></div></section><div class="line"><h2>В садах покупателей</h2><a href="photos.html">Фото из отзывов ↗</a></div>${photos}`)
+<div><b>М</b><strong>Яндекс Маркет</strong><span>Скоро</span></div></div></section>`)
 page('catalog','Каталог ленты',old.match(/<form>[\s\S]*?<\/div>/)[0]+old.match(/<script>\s*const form[\s\S]*?<\/script>/)[0])
 const pair=(n,text)=>`<div class="pair"><div>${text}</div><img src="review${n}.webp" alt="Бордюрная лента на снимке покупателя"></div>`
 page('about','О компании',pair(0,`<h2>Вятский поребрик</h2><p>Мы продаём садовую бордюрную ленту через наш магазин на Ozon. В коллекции два цвета, пять вариантов высоты и два формата рулона.</p><p>На сайте можно сравнить размеры и посмотреть, как покупатели используют ленту на своих участках. Заказ, доставка и общение с продавцом проходят на Ozon.</p>${cta}`))
